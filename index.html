@@ -1549,8 +1549,13 @@ function hapusPengumuman(){
   if(!isAdmin()) return alert('Hanya Admin yang bisa hapus pengumuman');
   if(!pengumuman) return alert('Tidak ada pengumuman.');
   if(!confirm('Hapus pengumuman ini dari semua user?')) return;
-  pengumuman=null; localStorage.removeItem('pengumuman_nurulhikmah');
-  tampilPengumuman(); alert('Pengumuman dihapus.');
+
+  // Simpan penanda null ke localStorage dan cloud. Jangan removeItem(),
+  // karena polling cloud akan mengunduh kembali data pengumuman lama.
+  pengumuman = null;
+  localStorage.setItem('pengumuman_nurulhikmah', 'null');
+  tampilPengumuman();
+  alert('Pengumuman dihapus. Penghapusan sedang disinkronkan ke semua user.');
 }
 function tampilCatatanKhusus(){const el=document.getElementById('catatanKhususBanner');if(!el)return;const x=catatanKhususSantri[santriAktif?.nis||''];if(isSantri()&&x?.teks){el.classList.remove('hidden');document.getElementById('catatanKhususTeks').innerText=x.teks;document.getElementById('catatanKhususInfo').innerText='Catatan dari Admin • '+(x.waktu||'');}else el.classList.add('hidden');}
 function tampilPesanKhusus(){
